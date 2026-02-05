@@ -1,0 +1,42 @@
+<div *ngIf="cargando" class="alert alert-info">
+  Cargando meme...
+</div>
+
+<div *ngIf="!cargando && meme" class="card shadow">
+  <img [src]="meme.url" class="card-img-top" [alt]="meme.name">
+
+  <div class="card-body text-center">
+    <h2>{{ meme.name }}</h2>
+
+    <p class="text-muted">
+      Dimensiones: {{ meme.width }} x {{ meme.height }}
+    </p>
+
+    <button class="btn btn-success me-2">
+      ⭐ Añadir a favoritos
+    </button>
+
+    <a routerLink="/memes" class="btn btn-outline-secondary">
+      ⬅ Volver
+    </a>
+  </div>
+  <div *ngIf="!cargando && meme" class="card shadow">
+  <img [src]="meme.url" class="card-img-top" [alt]="meme.name">
+
+  <div class="card-body text-center">
+    <h2>{{ meme.name }}</h2>
+    <p class="text-muted">Dimensiones: {{ meme.width }} x {{ meme.height }}</p>
+
+    <button
+      class="btn"
+      [ngClass]="isFav ? 'btn-danger' : 'btn-success'"
+      (click)="toggleFavorite()"
+    >
+      {{ isFav ? '❌ Quitar de favoritos' : '⭐ Añadir a favoritos' }}
+    </button>
+
+    <a routerLink="/memes" class="btn btn-outline-secondary ms-2">⬅ Volver</a>
+  </div>
+</div>
+
+</div>

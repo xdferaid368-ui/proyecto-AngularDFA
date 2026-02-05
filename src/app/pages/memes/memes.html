@@ -1,0 +1,20 @@
+<h2 class="mb-4">📸 Lista de Memes</h2>
+
+<div *ngIf="cargando" class="alert alert-info">
+  Cargando memes...
+</div>
+
+<div class="row" *ngIf="!cargando">
+  <div class="col-md-4 mb-4" *ngFor="let meme of memes">
+    <div class="card h-100 shadow-sm">
+      <img [src]="meme.url" class="card-img-top" [alt]="meme.name">
+      <div class="card-body">
+        <h5 class="card-title">{{ meme.name }}</h5>
+        <a
+         class="btn btn-primary w-100"
+            [routerLink]="['/memes', meme.id]"
+          >Ver detalle</a>
+      </div>
+    </div>
+  </div>
+</div>
